@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "safety-kernel-reproduction"
+version = "0.1.0"
+description = "Reproducible Safety Kernel discovery, intervention, training, and evaluation"
+requires-python = ">=3.10"
+dependencies = [
+  "PyYAML>=6.0",
+  "torch>=2.1",
+  "transformers>=4.44",
+  "safetensors>=0.4",
+]
+
+[project.optional-dependencies]
+eval = ["datasets>=2.20", "pandas>=2.0", "pyarrow>=15"]
+judge = ["openai>=1.40"]
+translation = ["sentencepiece>=0.2"]
+dev = ["build>=1.2", "pytest>=8.0", "pytest-cov>=5.0"]
+
+[project.scripts]
+safety-kernel = "safety_kernel.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["network: requires explicitly enabled network access"]

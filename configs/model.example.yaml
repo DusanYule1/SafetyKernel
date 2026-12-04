@@ -1,0 +1,11 @@
+model:
+  hf_id: hf-internal-testing/tiny-random-gpt2
+  revision: main
+  tokenizer_id: hf-internal-testing/tiny-random-gpt2
+  tokenizer_revision: main
+  trust_remote_code: false
+  dtype: float32
+  device: auto
+module_regex:
+  - 'transformer\.h\.\d+\.mlp\.c_proj$'
+expected_module_count: 5

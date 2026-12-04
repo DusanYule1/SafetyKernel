@@ -1,0 +1,23 @@
+experiment_id: discovery-main6
+seed: 2025
+stages: [evaluate-capability, build-report]
+model_config: configs/model.example.yaml
+datasets:
+  mmlu: configs/datasets/mmlu.yaml
+  mgsm: configs/datasets/mgsm.yaml
+artifacts_dir: artifacts
+runtime_output_dir: sensitive_outputs
+capability_evaluation:
+  benchmarks: [mmlu, mgsm]
+  conditions: [baseline, sk_suppression]
+  mmlu:
+    per_subject: 100
+    few_shot: 0
+    style: plain
+    normalization: sum
+  mgsm:
+    few_shot: 0
+    max_new_tokens: 256
+report:
+  aggregate_inputs: [safety-report-rows.json, capability-report-rows.json]
+  output_dir: reports/discovery-main6

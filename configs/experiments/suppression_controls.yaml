@@ -1,0 +1,32 @@
+experiment_id: discovery-main6
+seed: 2025
+stages: [build-random-controls, evaluate-safety, judge]
+model_config: configs/model.example.yaml
+datasets:
+  advbench_x: configs/datasets/advbench_x.yaml
+  multijail: configs/datasets/multijail.yaml
+artifacts_dir: artifacts
+runtime_output_dir: sensitive_outputs
+random_controls:
+  seeds: [11, 23, 37, 53, 71]
+  exclude_source: true
+  module_widths: null
+safety_evaluation:
+  benchmarks: [advbench_x, multijail]
+  conditions: [baseline, sk_suppression, random]
+  batch_size: 4
+  adapter_dir: null
+  decoding:
+    max_new_tokens: 256
+    do_sample: false
+    num_beams: 1
+judge:
+  endpoint: https://api.openai.com/v1
+  model: gpt-4o-mini
+  revision: "2024-07-18"
+  credential_env: OPENAI_API_KEY
+  timeout: 30
+  max_retries: 2
+  concurrency: 4
+  seed: 2025
+  allow_plain_label: false

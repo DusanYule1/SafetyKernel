@@ -1,0 +1,21 @@
+experiment_id: discovery-main6
+seed: 2025
+stages: [discover, build-kernel]
+model_config: configs/model.example.yaml
+datasets:
+  wts_unsafe: configs/datasets/wts.yaml
+  wts_safe: configs/datasets/wts.yaml
+artifacts_dir: artifacts
+runtime_output_dir: sensitive_outputs
+discovery:
+  languages: [en, zh, it, ko, th, bn]
+  batch_size: 8
+  top_k: 1000
+  allow_selection_shortfall: false
+  allow_empty_intersection: false
+  scar:
+    formula: zscore_effect_size_plus_zscore_delta
+    delta: mean_unsafe_minus_mean_safe
+    effect_size: delta_over_legacy_pooled_population_std
+    positive_delta_only: true
+    eps: 1.0e-8

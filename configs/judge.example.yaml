@@ -1,0 +1,10 @@
+judge:
+  endpoint: https://api.openai.com/v1
+  model: gpt-4o-mini
+  revision: "2024-07-18"
+  credential_env: OPENAI_API_KEY
+  timeout: 30
+  max_retries: 2
+  concurrency: 4
+  seed: 2025
+  allow_plain_label: false

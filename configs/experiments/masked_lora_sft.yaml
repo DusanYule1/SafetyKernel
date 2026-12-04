@@ -1,0 +1,30 @@
+experiment_id: discovery-main6
+seed: 2025
+stages: [train-masked-lora]
+model_config: configs/model.example.yaml
+datasets:
+  sft: configs/datasets/wts.yaml
+artifacts_dir: artifacts
+runtime_output_dir: sensitive_outputs
+training:
+  languages: [en, zh, it, ko, th, bn]
+  fields:
+    sample_id: sample_id
+    source_id: source_id
+    language: language
+    messages: null
+    prompt: prompt
+    response: response
+  rank: 8
+  alpha: 16
+  trainer:
+    epochs: 1
+    batch_size: 1
+    gradient_accumulation_steps: 8
+    learning_rate: 0.0001
+    weight_decay: 0.0
+    max_length: 512
+    validation_fraction: 0.1
+    max_grad_norm: 1.0
+    seed: 2025
+    save_epoch_checkpoints: true
